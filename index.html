@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff"><title>insha | Gestión</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">i</div><div><b>insha</b><small>GESTIÓN DE NEGOCIO</small></div></div>
+  <nav id="nav">
+    <button class="nav active" data-page="inicio">▦ <span>Inicio</span></button><button class="nav" data-page="nuevo">＋ <span>Nuevo pedido</span></button>
+    <button class="nav" data-page="pedidos">▤ <span>Pedidos</span></button>
+    <button class="nav" data-page="productos">◇ <span>Productos</span></button>
+    <button class="nav" data-page="gastos">↘ <span>Gastos y compras</span></button>
+    <button class="nav" data-page="caja">▣ <span>Cierre de caja</span></button>
+    <button class="nav" data-page="reportes">▥ <span>Reportes</span></button>
+  </nav>
+  <div class="side-note">Controla tus costos.<br>Cuida tu rentabilidad.</div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="menu" id="menuBtn">☰</button><div><small id="today"></small><h1 id="pageTitle">Inicio</h1></div><div class="top-actions"><span class="currency">HNL · Lempiras</span><button class="btn secondary" id="logout">Salir</button></div></header>
+<section id="content" class="content"></section>
+<footer>insha · Gestión inteligente de tu emprendimiento</footer>
+</main>
+</div>
+<div id="toast" class="toast"></div>
+<div class="login" id="login"><form id="loginForm" class="card"><div class="brand-mark">i</div><h2>insha</h2><p class="muted">Ingresa para administrar tu negocio</p><div class="field"><label>Correo</label><input name="email" type="email" required autocomplete="username"></div><div class="field"><label>Contraseña</label><input name="pass" type="password" required minlength="6" autocomplete="current-password"></div><button class="btn">Iniciar sesión</button><p id="loginMsg" role="alert"></p></form></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script><script src="app.js"></script><script src="nube.js"></script><script src="catalogo.js"></script><script src="pedidos.js"></script><script src="lista.js"></script><script src="panel.js"></script><script src="animaciones.js"></script>
+</body></html>
