@@ -82,7 +82,7 @@ gastos=function(){
   ${campo('Proveedor o nota','<input name="note">',1)}
   <div class="field full"><button class="btn">Guardar gasto</button></div></form></div>
   <div class="section-head"><h3>Este mes por categoría</h3></div><div class="card">${cats.map(k=>{const t=suma(mes.filter(x=>x.category===k));return t?`<div class="total-row"><span>${k}</span><b>${money(t)}</b></div><div class="bar"><i style="width:${t/suma(mes)*100}%"></i></div>`:''}).join('')||'<p class="muted">Sin gastos este mes.</p>'}</div>
-  <div class="section-head"><h3>Historial</h3></div><div class="card table-wrap">${table(['Fecha','Concepto','Categoría','Nota','Monto',''],db.expenses.map((x,i)=>[x,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)).map(([x,i])=>[x.date,esc(x.name),esc(x.category),esc(x.note),money(x.amount),`<button class="quitar" onclick="del('expenses',${i})">Eliminar</button>`]))}</div>`);
+  <div class="section-head"><h3>Historial</h3></div><div class="card table-wrap">${table(['Fecha','Concepto','Categoría','Nota','Monto',''],db.expenses.map((x,i)=>[x,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)).map(([x,i])=>[x.date,esc(x.name),esc(x.category),esc([x.supplier,x.payment,x.note].filter(Boolean).join(' · ')),money(x.amount),`<button class="quitar" onclick="del('expenses',${i})">Eliminar</button>`]))}</div>`);
   document.querySelector('#gasto').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));db.expenses.push({...d,amount:+d.amount});save();toast('Gasto guardado');document.activeElement.blur();render()};
 };
 render();

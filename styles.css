@@ -82,3 +82,12 @@ button.tile{cursor:pointer}button.tile b{color:#0066cc}
 .pd a.btn{text-decoration:none}
 .pd footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:0;color:inherit}
 .pd select{border:0;background:#f5f5f7;border-radius:980px;padding:8px 12px;font:inherit;font-size:13px}
+
+
+/* Gastos: minimalista */
+#gasto{gap:18px 16px}
+#gasto input,#gasto select{background:#f5f5f7;border-color:transparent}
+#gasto input:focus,#gasto select:focus{background:#fff;border-color:#0071e3}
+#gasto .enviar{justify-items:end;border-top:1px solid var(--line);padding-top:18px}
+#gasto .btn{min-width:180px}
+@media(max-width:650px){#gasto .enviar{justify-items:stretch}}

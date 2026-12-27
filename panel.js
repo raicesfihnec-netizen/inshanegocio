@@ -1,3 +1,4 @@
+pages.inicio='Hola, Munguia';
 // Inicio: cuentas y balance
 const renderBase=render;
 render=function(){page==='nuevo'?nuevo():renderBase()};
